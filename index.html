@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prismora — Colorful Creative Studio &amp; Digital Design Hub</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       1. NAVBAR (Inspired by Figma Header 213:957)
+       ======================================================================= -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top prism-navbar">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <svg width="34" height="30" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="prismGrad1" x1="0" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF4D6D" />
+              <stop offset="50%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+          <polygon points="18,2 34,28 2,28" fill="url(#prismGrad1)" />
+          <polygon points="18,2 34,28 18,21" fill="#06D6A0" fill-opacity="0.72" />
+          <polygon points="18,9 26,24 10,24" fill="#FFFFFF" fill-opacity="0.28" />
+        </svg>
+        <span class="brand-wordmark">Prismora</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarContent"
+        aria-controls="navbarContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Centered Links + Right Actions -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#clients">Partners</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#studio">Studio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#testimonial">Reviews</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#updates" >Journal</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+          <!-- Interactive Color Mood Switcher -->
+          <div class="mood-pill-group me-1" title="Switch Studio Color Mood">
+            <button type="button" class="mood-dot mood-dot--prism active" data-theme="prism" aria-label="Prism Spectrum theme"></button>
+            <button type="button" class="mood-dot mood-dot--sunset" data-theme="sunset" aria-label="Coral Sunset theme"></button>
+            <button type="button" class="mood-dot mood-dot--aurora" data-theme="aurora" aria-label="Mint Aurora theme"></button>
+            <button type="button" class="mood-dot mood-dot--candy" data-theme="candy" aria-label="Electric Candy theme"></button>
+          </div>
+
+          <button class="btn btn-prism-ghost" type="button" data-auth-mode="login">Login</button>
+          <button class="btn btn-prism" type="button" data-auth-mode="signup">Sign up</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       2. HERO SECTION (Inspired by Figma 10:923 + 17:743 Carousel Dots)
+       ======================================================================= -->
+  <section id="hero" class="hero-section">
+    <div class="hero-blob hero-blob--1"></div>
+    <div class="hero-blob hero-blob--2"></div>
+    <div class="hero-blob hero-blob--3"></div>
+
+    <div class="container position-relative" style="z-index: 2;">
+      <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3">
+                  <i class="bi bi-palette-fill text-coral"></i>
+                  <span>Creative Studio &amp; Color Playground</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                  Craft bold visuals
+                  <span class="d-block text-gradient">bursting with color</span>
+                </h1>
+                <p class="hero-subtitle mb-4">
+                  Where modern designers, illustrators, and brand teams turn playful color palettes into unforgettable digital experiences.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                  <button class="btn btn-prism px-4 py-2" type="button" data-auth-mode="signup">
+                    Start Creating <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                  <button class="btn btn-prism-outline px-4 py-2" type="button" data-bs-toggle="modal" data-bs-target="#faqModal">
+                    <i class="bi bi-question-circle me-1 text-violet"></i> How it works
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="hero-illustration-wrap text-center">
+                  <!-- Crisp Custom Colorful Studio Workspace SVG -->
+                  <svg viewBox="0 0 460 400" class="img-fluid" style="max-width: 430px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colorful creative design workspace illustration">
+                    <ellipse cx="235" cy="364" rx="175" ry="20" fill="#7C3AED" fill-opacity="0.10" />
+                    <!-- Floating Color Swatch Window (Back) -->
+                    <rect x="38" y="34" width="230" height="170" rx="18" fill="#FFFFFF" stroke="#EDE9FE" stroke-width="2" />
+                    <rect x="38" y="34" width="230" height="32" rx="18" fill="#F5F3FF" />
+                    <circle cx="58" cy="50" r="5" fill="#FF4D6D" />
+                    <circle cx="74" cy="50" r="5" fill="#FFB703" />
+                    <circle cx="90" cy="50" r="5" fill="#06D6A0" />
+                    <!-- Palette Bars -->
+                    <rect x="58" y="82" width="42" height="96" rx="10" fill="#FF4D6D" />
+                    <rect x="108" y="82" width="42" height="96" rx="10" fill="#7C3AED" />
+                    <rect x="158" y="82" width="42" height="96" rx="10" fill="#06B6D4" />
+                    <rect x="208" y="82" width="42" height="96" rx="10" fill="#FFB703" />
+                    <!-- Main Canvas Monitor -->
+                    <rect x="95" y="106" width="256" height="196" rx="20" fill="#1E1B4B" />
+                    <rect x="107" y="118" width="232" height="156" rx="12" fill="#FFFFFF" />
+                    <!-- Stand -->
+                    <path d="M204 302 L242 302 L254 342 L192 342 Z" fill="#4C1D95" />
+                    <rect x="168" y="340" width="110" height="12" rx="6" fill="#7C3AED" />
+                    <!-- Artboard inside Monitor -->
+                    <circle cx="176" cy="184" r="42" fill="#FF4D6D" fill-opacity="0.88" />
+                    <circle cx="222" cy="196" r="38" fill="#06D6A0" fill-opacity="0.85" />
+                    <polygon points="274,144 316,226 232,226" fill="#7C3AED" fill-opacity="0.82" />
+                    <rect x="128" y="242" width="120" height="12" rx="6" fill="#E2E8F0" />
+                    <rect x="256" y="242" width="60" height="12" rx="6" fill="#FFB703" />
+                    <!-- Floating Brush & Code Badge (Right) -->
+                    <rect x="312" y="54" width="116" height="94" rx="16" fill="#FFFFFF" stroke="#FFE4EA" stroke-width="2" />
+                    <circle cx="344" cy="86" r="18" fill="#FFE4EA" />
+                    <path d="M337 92 L351 78 L355 82 L341 96 Z" fill="#FF4D6D" />
+                    <rect x="330" y="114" width="80" height="8" rx="4" fill="#1E1B4B" fill-opacity="0.75" />
+                    <rect x="330" y="128" width="54" height="8" rx="4" fill="#06B6D4" />
+                    <!-- Floating Sparkles -->
+                    <circle cx="48" cy="248" r="14" fill="#06D6A0" fill-opacity="0.24" />
+                    <circle cx="48" cy="248" r="6" fill="#06D6A0" />
+                    <circle cx="408" cy="228" r="18" fill="#FFB703" fill-opacity="0.28" />
+                    <circle cx="408" cy="228" r="8" fill="#FFB703" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3">
+                  <i class="bi bi-stars text-violet"></i>
+                  <span>Live Team Collaboration</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                  Design systems made
+                  <span class="d-block text-gradient">effortless &amp; playful</span>
+                </h1>
+                <p class="hero-subtitle mb-4">
+                  Sync typography, gradient tokens, and interactive Bootstrap UI kits across your whole creative agency in one click.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                  <a href="#features" class="btn btn-prism px-4 py-2">
+                    Explore Features <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                  <button class="btn btn-prism-outline px-4 py-2" type="button" data-auth-mode="demo">
+                    Book a Demo
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="hero-illustration-wrap text-center">
+                  <svg viewBox="0 0 460 400" class="img-fluid" style="max-width: 430px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Team creative collaboration illustration">
+                    <ellipse cx="230" cy="364" rx="170" ry="20" fill="#06B6D4" fill-opacity="0.12" />
+                    <rect x="64" y="54" width="332" height="248" rx="22" fill="#FFFFFF" stroke="#E0F7FF" stroke-width="3" />
+                    <rect x="86" y="80" width="136" height="196" rx="14" fill="#FFF0F3" />
+                    <rect x="104" y="102" width="100" height="64" rx="10" fill="#FF4D6D" />
+                    <rect x="104" y="182" width="100" height="14" rx="7" fill="#1E1B4B" fill-opacity="0.8" />
+                    <rect x="104" y="206" width="72" height="10" rx="5" fill="#7E8199" fill-opacity="0.5" />
+                    <rect x="104" y="232" width="84" height="26" rx="8" fill="#7C3AED" />
+                    <!-- Right Cards -->
+                    <rect x="238" y="80" width="136" height="90" rx="14" fill="#F3EFFE" />
+                    <circle cx="272" cy="125" r="20" fill="#7C3AED" />
+                    <rect x="304" y="110" width="54" height="10" rx="5" fill="#1E1B4B" />
+                    <rect x="304" y="128" width="40" height="8" rx="4" fill="#06B6D4" />
+                    <rect x="238" y="186" width="136" height="90" rx="14" fill="#E6FCF5" />
+                    <circle cx="272" cy="231" r="20" fill="#06D6A0" />
+                    <rect x="304" y="216" width="54" height="10" rx="5" fill="#1E1B4B" />
+                    <rect x="304" y="234" width="44" height="8" rx="4" fill="#FFB703" />
+                    <!-- Floating Cursors -->
+                    <circle cx="386" cy="64" r="20" fill="#FFB703" />
+                    <circle cx="64" cy="296" r="16" fill="#06B6D4" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3">
+                  <i class="bi bi-lightning-charge-fill text-cyan"></i>
+                  <span>Instant Responsive Launch</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                  Turn bright ideas into
+                  <span class="d-block text-gradient">launch-ready sites</span>
+                </h1>
+                <p class="hero-subtitle mb-4">
+                  Built on clean HTML, CSS, JavaScript, and Bootstrap 5—delivering vibrant aesthetics with silky-smooth responsiveness on every device.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                  <a href="#updates" class="btn btn-prism px-4 py-2">
+                    Read Creative Journal <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                  <button class="btn btn-prism-outline px-4 py-2" type="button" data-auth-mode="signup">
+                    Join 46,000+ Studios
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="hero-illustration-wrap text-center">
+                  <svg viewBox="0 0 460 400" class="img-fluid" style="max-width: 430px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Responsive multi-device art launch illustration">
+                    <ellipse cx="230" cy="364" rx="170" ry="20" fill="#FF4D6D" fill-opacity="0.12" />
+                    <rect x="82" y="48" width="220" height="294" rx="28" fill="#1E1B4B" />
+                    <rect x="96" y="66" width="192" height="258" rx="18" fill="#FFFFFF" />
+                    <rect x="114" y="88" width="156" height="96" rx="14" fill="#7C3AED" />
+                    <circle cx="160" cy="136" r="24" fill="#FFB703" />
+                    <circle cx="212" cy="136" r="24" fill="#06D6A0" fill-opacity="0.9" />
+                    <rect x="114" y="202" width="156" height="14" rx="7" fill="#1E1B4B" />
+                    <rect x="114" y="226" width="120" height="10" rx="5" fill="#7E8199" fill-opacity="0.55" />
+                    <rect x="114" y="260" width="156" height="42" rx="12" fill="#FF4D6D" />
+                    <!-- Floating Tablet Card -->
+                    <rect x="242" y="136" width="156" height="168" rx="18" fill="#FFFFFF" stroke="#EDE9FE" stroke-width="2" />
+                    <circle cx="320" cy="196" r="34" fill="#06B6D4" fill-opacity="0.2" />
+                    <path d="M306 196 L316 206 L336 184" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    <rect x="268" y="246" width="104" height="12" rx="6" fill="#1E1B4B" />
+                    <rect x="284" y="268" width="72" height="10" rx="5" fill="#7C3AED" fill-opacity="0.6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pagination Dots matching Figma 17:743 -->
+        <div class="hero-dots" aria-label="Hero slide navigation">
+          <button type="button" class="hero-dot-btn active" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot-btn" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot-btn" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. CLIENTS / CREATIVE PARTNERS STRIP (Inspired by Figma 10:946)
+       ======================================================================= -->
+  <section id="clients" class="section-spacing bg-white">
+    <div class="container">
+      <div class="text-center mb-4 reveal-on-scroll">
+        <h2 class="section-heading mb-2">Trusted by Creative Studios</h2>
+        <p class="section-subheading mb-0">
+          We collaborate with 500+ vibrant design teams, digital agencies, and art collectives
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center justify-content-lg-between align-items-center gap-3 gap-lg-4 mt-3 reveal-on-scroll">
+        <div>
+          <div class="client-logo-item" title="ChromaWave">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="15" cy="15" r="9" fill="#FF4D6D" />
+              <circle cx="29" cy="15" r="9" fill="#FFB703" fill-opacity="0.88" />
+              <circle cx="22" cy="28" r="9" fill="#7C3AED" fill-opacity="0.88" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="Solstice Studio">
+            <svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="10" width="20" height="20" rx="6" fill="#06B6D4" />
+              <rect x="20" y="14" width="20" height="20" rx="10" fill="#7C3AED" fill-opacity="0.85" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="Kite & Canvas">
+            <svg width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="26,4 46,22 26,40 6,22" fill="#06D6A0" />
+              <polygon points="26,12 36,22 26,32 16,22" fill="#FFFFFF" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="NeonInk">
+            <svg width="48" height="44" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 32V12L20 26V12" stroke="#EC4899" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="34" cy="22" r="8" fill="#FFB703" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="Lumina Labs">
+            <svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="23" cy="22" r="14" stroke="#7C3AED" stroke-width="5" />
+              <circle cx="23" cy="22" r="5" fill="#FF4D6D" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="Spectrum Guild">
+            <svg width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="14" width="12" height="16" rx="6" fill="#FF4D6D" />
+              <rect x="20" y="10" width="12" height="24" rx="6" fill="#06B6D4" />
+              <rect x="34" y="16" width="12" height="14" rx="6" fill="#FFB703" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="client-logo-item" title="PixelCraft">
+            <svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="13" height="13" rx="3" fill="#06D6A0" />
+              <rect x="25" y="8" width="13" height="13" rx="3" fill="#7C3AED" />
+              <rect x="8" y="25" width="13" height="13" rx="3" fill="#FFB703" />
+              <rect x="25" y="25" width="13" height="13" rx="6.5" fill="#FF4D6D" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       4. 3-CARD PILLARS SECTION (Inspired by Figma 14:1010)
+       ======================================================================= -->
+  <section id="features" class="section-spacing pt-3">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal-on-scroll" style="max-width: 600px;">
+        <h2 class="section-heading mb-2">
+          Manage your entire creative workflow in a single colorful system
+        </h2>
+        <p class="section-subheading mb-0">Who is Prismora built for?</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll">
+          <div class="pillar-card pillar-card--coral">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon-bg pillar-icon-bg--coral"></div>
+              <i class="bi bi-palette2 pillar-icon-fg text-coral"></i>
+            </div>
+            <h3 class="pillar-title">Brand Design Studios</h3>
+            <p class="mb-0">
+              Organize vibrant color tokens, custom typography scales, and client moodboards with instant live-link previews.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll">
+          <div class="pillar-card pillar-card--violet">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon-bg pillar-icon-bg--violet"></div>
+              <i class="bi bi-layers-half pillar-icon-fg text-violet"></i>
+            </div>
+            <h3 class="pillar-title">Digital Art Collectives</h3>
+            <p class="mb-0">
+              Collaborate across shared artboards, showcase interactive 3D packs, and distribute creative assets effortlessly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-12 col-lg-4 reveal-on-scroll">
+          <div class="pillar-card pillar-card--mint">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon-bg pillar-icon-bg--mint"></div>
+              <i class="bi bi-people-fill pillar-icon-fg text-mint"></i>
+            </div>
+            <h3 class="pillar-title">Creator Communities</h3>
+            <p class="mb-0">
+              Run weekly color jams, host design workshops, and manage member showcases with zero technical friction.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       5. SPLIT FEATURE SECTION 1 (Inspired by Figma 14:1043)
+       ======================================================================= -->
+  <section id="studio" class="section-spacing pt-3">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center reveal-on-scroll">
+          <!-- Custom Colorful Collaboration SVG -->
+          <svg viewBox="0 0 440 340" class="img-fluid" style="max-width: 410px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Creative studio collaboration illustration">
+            <ellipse cx="220" cy="312" rx="160" ry="14" fill="#7C3AED" fill-opacity="0.1" />
+            <!-- Studio Board -->
+            <rect x="88" y="34" width="264" height="236" rx="22" fill="#F6F4FF" stroke="#DDD6FE" stroke-width="2" />
+            <rect x="112" y="58" width="216" height="128" rx="14" fill="#FFFFFF" />
+            <!-- Colorful Shapes on Board -->
+            <circle cx="158" cy="118" r="28" fill="#FF4D6D" />
+            <rect x="200" y="92" width="54" height="54" rx="14" fill="#06D6A0" />
+            <polygon points="286,88 314,146 258,146" fill="#FFB703" />
+            <!-- Progress Bars -->
+            <rect x="112" y="202" width="144" height="12" rx="6" fill="#7C3AED" />
+            <rect x="112" y="224" width="196" height="10" rx="5" fill="#CBD5E1" />
+            <!-- Floating Badges -->
+            <circle cx="72" cy="134" r="34" fill="#FFE4EA" />
+            <circle cx="72" cy="134" r="18" fill="#FF4D6D" />
+            <circle cx="368" cy="198" r="36" fill="#CFFAFE" />
+            <circle cx="368" cy="198" r="19" fill="#06B6D4" />
+          </svg>
+        </div>
+
+        <div class="col-lg-7 reveal-on-scroll">
+          <h2 class="section-heading mb-3">
+            The creative spark behind crafting unforgettable visual stories
+          </h2>
+          <p class="mb-4">
+            When your team joins Prismora, blank canvases turn into lively, expressive prototypes in minutes. Pick your color mood, drop in responsive components, and collaborate with clients live—from first sketch to final launch.
+          </p>
+          <button class="btn btn-prism px-4 py-2" type="button" data-auth-mode="demo">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       6. STATS / ACHIEVEMENTS BAND (Inspired by Figma 16:1332)
+       ======================================================================= -->
+  <section id="stats" class="tinted-band section-spacing">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal-on-scroll">
+          <h2 class="section-heading mb-2">
+            Powering a global
+            <span class="d-block text-gradient">colorful design wave</span>
+          </h2>
+          <p class="mb-0">
+            We reached these milestones alongside thousands of passionate artists and agencies.
+          </p>
+        </div>
+
+        <div class="col-lg-7 reveal-on-scroll">
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <div class="stat-item">
+                <div class="stat-icon-box stat-icon-box--coral">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <div>
+                  <div class="stat-number" data-target="2245341">0</div>
+                  <div class="stat-label">Creative Members</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="stat-item">
+                <div class="stat-icon-box stat-icon-box--violet">
+                  <i class="bi bi-buildings-fill"></i>
+                </div>
+                <div>
+                  <div class="stat-number" data-target="46328">0</div>
+                  <div class="stat-label">Design Studios</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="stat-item">
+                <div class="stat-icon-box stat-icon-box--amber">
+                  <i class="bi bi-calendar2-heart-fill"></i>
+                </div>
+                <div>
+                  <div class="stat-number" data-target="828867">0</div>
+                  <div class="stat-label">Live Campaigns</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="stat-item">
+                <div class="stat-icon-box stat-icon-box--cyan">
+                  <i class="bi bi-palette-fill"></i>
+                </div>
+                <div>
+                  <div class="stat-number" data-target="1926436">0</div>
+                  <div class="stat-label">Color Palettes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       7. SPLIT FEATURE SECTION 2 (Inspired by Figma 17:677)
+       ======================================================================= -->
+  <section id="showcase" class="section-spacing bg-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center reveal-on-scroll">
+          <!-- Custom Colorful Mobile & Security Studio SVG -->
+          <svg viewBox="0 0 440 360" class="img-fluid" style="max-width: 400px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive mobile design kit illustration">
+            <ellipse cx="220" cy="336" rx="150" ry="14" fill="#06D6A0" fill-opacity="0.12" />
+            <!-- Background Floating Cards -->
+            <rect x="44" y="64" width="152" height="104" rx="16" fill="#FFF0F3" />
+            <rect x="64" y="88" width="112" height="14" rx="7" fill="#FF4D6D" />
+            <rect x="64" y="114" width="84" height="10" rx="5" fill="#FB7185" fill-opacity="0.55" />
+            <rect x="246" y="198" width="150" height="106" rx="16" fill="#E6FCF5" />
+            <rect x="266" y="224" width="108" height="14" rx="7" fill="#06D6A0" />
+            <rect x="266" y="250" width="80" height="10" rx="5" fill="#10B981" fill-opacity="0.5" />
+            <!-- Center Phone -->
+            <rect x="148" y="34" width="144" height="284" rx="26" fill="#1E1B4B" />
+            <rect x="160" y="50" width="120" height="252" rx="18" fill="#FFFFFF" />
+            <circle cx="220" cy="112" r="28" fill="#7C3AED" fill-opacity="0.14" />
+            <circle cx="220" cy="112" r="16" fill="#7C3AED" />
+            <rect x="180" y="162" width="80" height="14" rx="7" fill="#1E1B4B" />
+            <rect x="180" y="186" width="80" height="14" rx="7" fill="#E2E8F0" />
+            <rect x="180" y="210" width="80" height="14" rx="7" fill="#E2E8F0" />
+            <rect x="180" y="246" width="80" height="32" rx="10" fill="#FF4D6D" />
+            <!-- Floating Padlock / Cloud Sync Accent -->
+            <circle cx="308" cy="76" r="28" fill="#FFB703" />
+            <path d="M298 76 L305 83 L320 68" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </div>
+
+        <div class="col-lg-7 reveal-on-scroll">
+          <h2 class="section-heading mb-3">
+            How to build vibrant, responsive experiences in half the time
+          </h2>
+          <p class="mb-4">
+            One unified studio calendar and component vault shared across web, mobile, and social campaigns. Preview every color mood in real time, export clean Bootstrap layouts, and delight your audience on every screen size.
+          </p>
+          <button class="btn btn-prism px-4 py-2" type="button" data-bs-toggle="modal" data-bs-target="#faqModal">
+            Explore FAQ &amp; Guide
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       8. TESTIMONIAL BAND (Inspired by Figma 22:780)
+       ======================================================================= -->
+  <section id="testimonial" class="tinted-band section-spacing">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-4 reveal-on-scroll">
+          <div class="testimonial-photo-card">
+            <img src="assets/images/testimonial-art.jpg" alt="Iridescent 3D Prismora crystal artwork" />
+          </div>
+        </div>
+
+        <div class="col-lg-8 reveal-on-scroll">
+          <p id="testimonialQuote" class="fs-6 fw-medium mb-3" style="transition: opacity 0.2s ease;">
+            “Switching our creative workflow to Prismora transformed how our studio builds colorful brand systems. What used to take three weeks of back-and-forth asset handoffs now ships in two vibrant days—with shared color tokens, motion presets, and instant client previews.”
+          </p>
+          <h5 id="testimonialAuthor" class="fw-bold mb-1 text-gradient d-inline-block">Maya Lin</h5>
+          <p id="testimonialOrg" class="text-muted mb-4">ChromaWave Visual Collective</p>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <!-- 6 Interactive Partner Pills matching Figma 22:777 -->
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button type="button" class="mini-brand-pill active" aria-label="Story 1: ChromaWave">
+                <i class="bi bi-triangle-fill text-coral fs-5"></i>
+              </button>
+              <button type="button" class="mini-brand-pill" aria-label="Story 2: Solstice">
+                <i class="bi bi-sun-fill text-warning fs-5"></i>
+              </button>
+              <button type="button" class="mini-brand-pill" aria-label="Story 3: Kite & Canvas">
+                <i class="bi bi-hexagon-fill text-mint fs-5"></i>
+              </button>
+              <button type="button" class="mini-brand-pill" aria-label="Story 4: NeonInk">
+                <i class="bi bi-droplet-fill text-violet fs-5"></i>
+              </button>
+              <button type="button" class="mini-brand-pill" aria-label="Story 5: Lumina">
+                <i class="bi bi-stars text-cyan fs-5"></i>
+              </button>
+              <button type="button" class="mini-brand-pill" aria-label="Story 6: Spectrum">
+                <i class="bi bi-gem text-coral fs-5"></i>
+              </button>
+            </div>
+
+            <a href="#updates" class="link-arrow">
+              Meet all creators <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       9. COMMUNITY UPDATES / CREATIVE JOURNAL (Inspired by Figma 22:919)
+       ======================================================================= -->
+  <section id="updates" class="section-spacing bg-white">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal-on-scroll" style="max-width: 650px;">
+        <h2 class="section-heading mb-2">Color &amp; Creativity Journal</h2>
+        <p class="section-subheading mb-0">
+          The Prismora journal is the best place to explore color psychology, playful layout trends, and inspiring stories from studios around the globe.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Update Card 1 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll">
+          <article class="update-card">
+            <div class="update-img-box">
+              <img src="assets/images/update-1.jpg" alt="Designer working on vibrant colorful pen display in plant-filled studio" />
+            </div>
+            <div class="update-overlay-box">
+              <span class="update-tag update-tag--coral">Color Systems</span>
+              <h3 class="update-title">
+                Designing Vibrant Brand Palettes That Pass Accessibility Checks
+              </h3>
+              <a href="#" class="link-arrow" data-article="1">
+                Read more <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Update Card 2 -->
+        <div class="col-md-6 col-lg-4 reveal-on-scroll">
+          <article class="update-card">
+            <div class="update-img-box">
+              <img src="assets/images/update-2.jpg" alt="Colorful designer workspace with Pantone swatches and laptop UI" />
+            </div>
+            <div class="update-overlay-box">
+              <span class="update-tag update-tag--violet">Studio Workflow</span>
+              <h3 class="update-title">
+                How Indie Agencies Ship Interactive Prototypes 3x Faster
+              </h3>
+              <a href="#" class="link-arrow" data-article="2">
+                Read more <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Update Card 3 -->
+        <div class="col-md-12 col-lg-4 reveal-on-scroll">
+          <article class="update-card">
+            <div class="update-img-box">
+              <img src="assets/images/update-3.jpg" alt="Three creative brand designers collaborating with colorful geometric prints" />
+            </div>
+            <div class="update-overlay-box">
+              <span class="update-tag update-tag--cyan">Community</span>
+              <h3 class="update-title">
+                Inside Spectrum Guild’s Global 48-Hour Color Jam Challenge
+              </h3>
+              <a href="#" class="link-arrow" data-article="3">
+                Read more <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       10. PRE-FOOTER CTA BAND (Inspired by Figma 22:928)
+       ======================================================================= -->
+  <section class="prefooter-cta">
+    <div class="container reveal-on-scroll">
+      <h2 class="prefooter-title">
+        Ready to paint your next big launch in vibrant color?
+      </h2>
+      <button class="btn btn-prism px-4 py-3 fs-6" type="button" data-auth-mode="demo">
+        Get a Live Demo <i class="bi bi-arrow-right ms-2"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       11. DARK FOOTER (Inspired by Figma 211:1053)
+       ======================================================================= -->
+  <footer class="prism-footer">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Brand & Socials -->
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="#hero">
+            <svg width="32" height="28" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="18,2 34,28 2,28" fill="#FF4D6D" />
+              <polygon points="18,2 34,28 18,21" fill="#06D6A0" fill-opacity="0.82" />
+              <polygon points="18,9 26,24 10,24" fill="#FFFFFF" fill-opacity="0.35" />
+            </svg>
+            <span class="fs-4 fw-bold text-white">Prismora</span>
+          </a>
+          <p class="small mb-1" style="color: #c7c4e0;">Copyright &copy; 2026 Prismora Studio.</p>
+          <p class="small mb-4" style="color: #c7c4e0;">All rights reserved</p>
+
+          <div class="d-flex gap-3">
+            <a href="#hero" class="social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#hero" class="social-circle" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+            <a href="#hero" class="social-circle" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#hero" class="social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Company Links -->
+        <div class="col-6 col-md-3 col-lg-2">
+          <h3 class="footer-heading">Studio</h3>
+          <a href="#studio" class="footer-link">About us</a>
+          <a href="#updates" class="footer-link">Journal</a>
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#stats" class="footer-link">Milestones</a>
+          <a href="#testimonial" class="footer-link">Testimonials</a>
+        </div>
+
+        <!-- Support Links -->
+        <div class="col-6 col-md-3 col-lg-2">
+          <h3 class="footer-heading">Support</h3>
+          <a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#faqModal">Help center</a>
+          <a href="#" class="footer-link" data-auth-mode="demo">Book a demo</a>
+          <a href="#clients" class="footer-link">Partners</a>
+          <a href="#" class="footer-link" data-auth-mode="signup">Free trial</a>
+          <a href="#hero" class="footer-link">Status</a>
+        </div>
+
+        <!-- Stay Up to Date Newsletter -->
+        <div class="col-md-6 col-lg-4">
+          <h3 class="footer-heading">Stay up to date</h3>
+          <form id="newsletterForm" novalidate>
+            <div class="newsletter-input-group">
+              <input
+                type="email"
+                id="newsletterEmail"
+                placeholder="Your email address"
+                aria-label="Your email address"
+                required
+              />
+              <button type="submit" class="newsletter-send-btn" aria-label="Subscribe">
+                <i class="bi bi-send-fill"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       INTERACTIVE BOOTSTRAP MODALS & TOAST
+       ======================================================================= -->
+  <!-- Auth / Demo Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="p-4 text-white" style="background: var(--prism-gradient);">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="modal-title fw-bold text-white mb-0" id="authModalTitle">Create Your Free Prismora Studio</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <form id="authForm" class="p-4">
+          <div class="mb-3" id="authNameGroup">
+            <label for="authName" class="form-label fw-semibold">Full Name or Studio</label>
+            <input type="text" class="form-control rounded-3" id="authName" placeholder="e.g., Maya Lin / Chroma Studio" />
+          </div>
+          <div class="mb-3">
+            <label for="authEmail" class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control rounded-3" id="authEmail" placeholder="you@studio.com" required />
+          </div>
+          <div class="mb-4">
+            <label for="authPassword" class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control rounded-3" id="authPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-prism w-100 py-2" id="authModalSubmit">Start Creating Free</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Article Reader Modal -->
+  <div class="modal fade" id="articleModal" tabindex="-1" aria-labelledby="articleModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-header border-0 pb-0">
+          <span class="badge rounded-pill px-3 py-2 text-white" style="background: var(--prism-gradient);" id="articleModalTag">Journal</span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <h4 class="fw-bold mb-3" id="articleModalTitle">Article Title</h4>
+          <img id="articleModalImg" src="" alt="Article preview" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 290px; object-fit: cover;" />
+          <p class="mb-0 fs-6" id="articleModalBody"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Modal -->
+  <div class="modal fade" id="faqModal" tabindex="-1" aria-labelledby="faqModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="faqModalTitle">Frequently Asked Questions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="accordion accordion-flush" id="prismFaq">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  Can I switch color themes live?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#prismFaq">
+                <div class="accordion-body text-muted">
+                  Yes! Click any of the 4 colorful mood dots in the top navigation bar to switch between Prism Spectrum, Coral Sunset, Mint Aurora, and Electric Candy themes instantly.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  What technologies power this website?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#prismFaq">
+                <div class="accordion-body text-muted">
+                  It is built strictly with clean HTML5, CSS3, Vanilla JavaScript, and Bootstrap 5—no heavy build step required.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Is it mobile and tablet responsive?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#prismFaq">
+                <div class="accordion-body text-muted">
+                  Every grid, illustration, card overlay, and modal adapts seamlessly across phones, tablets, laptops, and wide desktop screens.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="prismToast" class="toast align-items-center text-white border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true" style="background: var(--prism-gradient);">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="prismToastBody">Welcome to Prismora!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
